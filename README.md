@@ -307,6 +307,10 @@ Replace the original `.apk` file in the game directory with the modified one to 
 
 ## References
 
+This project is a translation of [the Chinese documentation written by my friend](https://github.com/Attachedwindow/DmC_audio), along with some content corrections and revisions.
+
+The goal is to standardize the terminology and make the steps clearer and easier to follow.
+
 [DmC Devil May Cry 2013 - Sound Files](https://www.gildor.org/smf/index.php?PHPSESSID=0779f2da93439f72ecad24d97c79e099&topic=1733.15)
 
 [【新鬼泣】DmC鬼泣音频仅提取教程](https://www.bilibili.com/video/BV195FEzREwh/)
