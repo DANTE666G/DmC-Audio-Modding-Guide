@@ -36,7 +36,7 @@ Vergil DLC audio packages are located in `\DevilGame\Published\Content\DLCVergil
 Files without a language suffix, such as `Main_PC.apk` and `DLC1_PC.apk`, contain general sound effects.
 
 The suffixes of the remaining files indicate the language of the dialogue.
-For example, the English audio package is `Main_PC_INT.apk``DLC1_PC_INT.apk`, while the German audio package is `Main_PC_DEU.apk``DLC1_PC_DEU.apk`.
+For example, the English audio package is `Main_PC_INT.apk` `DLC1_PC_INT.apk`, while the German audio package is `Main_PC_DEU.apk` `DLC1_PC_DEU.apk`.
 
 Note that Dante’s battle cries from all voice-over versions are included in `Main_PC.apk`.
 
@@ -109,7 +109,8 @@ TThe final filename format will be: `bank-name_event-name_wem-hex-ID.wem` (or `b
 <sub>During the preparation of this project documentation, the author (of this English tutorial who also discovered the methods documented in the first half of the tutorial) rewrote Script B as Script A. The rewritten script has not yet been tested or verified. We apologize for any inconvenience this may cause.</sub>
 
 There is a difference in the output when the same WEM ID is referenced by multiple Banks. The second script will use the result from the last Bank it reads.
-Example with Script B:
+
+Example with Script B, suppose the following structure exists:
 
 ```text
 Bank: Bank_Hero
