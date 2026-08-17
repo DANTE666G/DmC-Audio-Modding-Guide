@@ -31,11 +31,13 @@ DmC_Audio_Modding/
 **Quick method: Search for `apk` in the game’s root directory.**
 
 Dante’s main campaign audio packages are located in `\DevilGame\CookedPCConsole` and use the `Main_PC` prefix.
+
 Vergil DLC audio packages are located in `\DevilGame\Published\Content\DLCVergilsDownfall` and use the `DLC1_PC` prefix.
 
 Files without a language suffix, such as `Main_PC.apk` and `DLC1_PC.apk`, contain general sound effects.
 
 The suffixes of the remaining files indicate the language of the dialogue.
+
 For example, the English audio package is `Main_PC_INT.apk` `DLC1_PC_INT.apk`, while the German audio package is `Main_PC_DEU.apk` `DLC1_PC_DEU.apk`.
 
 Note that Dante’s battle cries from all voice-over versions are included in `Main_PC.apk`.
@@ -47,11 +49,13 @@ Note that Dante’s battle cries from all voice-over versions are included in `M
 This project already includes the [QuickBMS](https://github.com/LittleBigBug/QuickBMS/releases) tool.
 
 This step requires the `.bms` script included with this project. The script was created by AlphaTwentyThree.
+
 <sub>Note: No records were kept while working through this step, so a reference source cannot currently be provided. Apologies for the inconvenience.</sub>
 
 Open a Command Prompt in the root directory `DmC_Audio_Modding`, and use the script to extract the `.bnk` and then `.wem` files.
 
 **Replace `!!!!file_name.apk here!!!!` in the command with the name of the audio package file, then run the following commands in order.**
+
 **Make sure to preserve the spaces between the commands. Do not remove them.**
 
 
@@ -64,14 +68,17 @@ models\quickbms_win\quickbms.exe models\Scripts\DmC_bnk_to_wem.bms datas\output\
 ```
 
 The extracted `.bnk` files are named using their hexadecimal IDs: `hexadecimal_ID.bnk`.
+
 The resulting `.wem` files are named using the format: `.wem_DIDX_media_ID_(source_bnk_filename).wem`.
 
 ### [Optional Step 1] View the event tree in a `.bnk` file
 
 This project includes the [Wwiser](https://github.com/bnnm/wwiser) tool.
+
 **Please download Python yourself.**
 
 Open a Command Prompt in the `DmC_Audio_Modding` root directory and use the following command to launch the interface:
+
 <sub>(If Python is added to your system PATH, you can simply double-click the file to open it.)</sub>
 
 ```bash
@@ -81,10 +88,13 @@ python models\Wwiser_Python\wwiser.pyz
 Once the Wwiser window appears, click `Load Dirs` and select the `output` folder. The program will load all `.bnk` files in the folder.
 
 Once the log stops scrolling, click `View Banks` to view the event tree structure.
+
 Press `Ctrl+S` to save the page for later reference.
+
 Saving it as `.mhtml` is recommended for easy sharing, while `.html` is more convenient for local viewing only.
 
 In the event tree, the `hexadecimal ID` in the `.bnk` filename corresponds to the `bank_names` field,
+
 while the `.wem_DIDX_media_ID` in the `.wem` filename corresponds to the `media_id` field.
 
 ### [Optional Step 2] Rename .wem files to their corresponding event names
@@ -94,6 +104,7 @@ while the `.wem_DIDX_media_ID` in the `.wem` filename corresponds to the `media_
 In the Wwiser window, click `Dump Banks` to save the audio structure as a `.txt` file in the `output` folder.
 
 Locate the `rename_wem_A.py` script included with this project.
+
 It is located at `...\DmC_Audio_Modding\models\Scripts`. The script was created by the project author.
 
 **Copy the command below and run the renaming script using Command Prompt:**
@@ -103,9 +114,11 @@ python models\Scripts\rename_wem_A.py datas\output\banks.txt datas\output\Extrac
 ```
 
 After the process is complete, event-name prefixes will be added to the original filenames.
+
 TThe final filename format will be: `bank-name_event-name_wem-hex-ID.wem` (or `bank-name_event-name_wem-hex-ID_wem-dec-ID.wem` in case of naming conflicts).
 
 **If `rename_wem_A.py` does not work, use the alternative `rename_wem_B.py` instead.**
+
 <sub>During the preparation of this project documentation, the author (of this English tutorial who also discovered the methods documented in the first half of the tutorial) rewrote Script B as Script A. The rewritten script has not yet been tested or verified. We apologize for any inconvenience this may cause.</sub>
 
 There is a difference in the output when the same WEM ID is referenced by multiple Banks. The second script will use the result from the last Bank it reads.
@@ -123,6 +136,7 @@ Bank: Bank_NPC
 The renamed file will be `VO_Greeting_a1b2c3d4.wem`. This causes the information from `Bank_Hero` to be lost, making it impossible to determine which Bank the file originally belonged to.
 
 Script A improves upon this by automatically adding the corresponding Bank name to the beginning of the filename when a file matches a rule that includes Bank information.
+
 For example:`Bank_Hero_VO_Attack_a1b2c3d4.wem`and`Bank_NPC_VO_Greeting_a1b2c3d4.wem`
 
 ## Prerequisites for Audio Replacement
@@ -132,7 +146,9 @@ For example:`Bank_Hero_VO_Attack_a1b2c3d4.wem`and`Bank_NPC_VO_Greeting_a1b2c3d4.
 **This project includes the compatible installer and plugin files in `...\DmC_Audio_Modding\datas\tools`.**
 
 Audio viewer and required plugins:
-Viewer: [foobar2000](https://www.foobar2000.org/)、
+
+Viewer: [foobar2000](https://www.foobar2000.org/)
+
 Plugin: [vgmstream](https://vgmstream.org/)
 
 **Install the plugin:**
@@ -159,6 +175,7 @@ python models\Scripts\trace_wem_event.py datas\output\banks.txt !!!!Decimal ID!!
 ```
 
 The author of this step attempted to replace Dante’s voice line from Osiris Shredder.
+
 This voice line uses a mono WEM (`99247340`) layered with a multichannel WEM (`361484552`) for playback, and is triggered randomly with a certain probability during gameplay.
 
 
@@ -180,6 +197,7 @@ Event 1819967080
 **This project include required tools for the corresponding version. The installer is located in `...\DmC_Audio_Modding\datas\tools.`**
 
 Audio processing tool used in this step:
+
 [Audiokinetic](https://www.audiokinetic.com/en/download)
 
 The author of this step used the 2016 version. In the sidebar, select the **legacy** version of Wwise.
@@ -193,6 +211,7 @@ Click `Project → Import Audio Files`, select the prepared `.wav` file, and cli
 > If you need to convert audio files from other formats to `.wav`, you can use foobar2000. Select the file, right-click it, choose `Convert → Quick Convert`, select `WAV`, then click `Convert` and save the output file.
 
 After closing the window, go to `Actor-Mixer Hierarchy → Default Work Unit` in the left navigation panel. You should see the audio file you just imported there.
+
 An asterisk `*` will appear in the upper-right corner of the directory name.
 
 ![image-20260621102444365](datas/pics/image-20260621102444365.png)
@@ -212,11 +231,13 @@ By default, the project is saved in the `Documents` folder on the C: drive. The 
 `WwiseProjects\ProjectName\.cache\Windows\SFX`
 
 The name of the final folder may be different, but there should normally be only one folder at this level.
+
 You can locate the newly generated `.wem` file by checking its filename and modification date.
 
 If the converted `.wem` file is larger than the original, you can lower the `Quality` setting. Neither of the two authors has tested methods for increasing the size of `.wem` or `.bnk` files.
 
 The older version of Wwise provides only limited basic audio editing capabilities.
+
 If you do not want to install additional software and only need to perform basic audio processing, you can use an online audio tool in your browser.
 
 - Basic audio processing: [Audio editor](https://tools.aihezi.chat/zh/tools/audio-editor/)
@@ -231,7 +252,9 @@ If you do not want to install additional software and only need to perform basic
 ### Replace Audio Within a `.bnk` File
 
 Run the `.bnk` modification script.
+
 Fill in the corresponding values, and make sure to preserve the spaces between each field.
+
 > If the audio you want to replace consists of only one mono or multichannel file, you only need to run the command once.
 
 ```bash
@@ -254,6 +277,7 @@ python models\Scripts\replace_wem_in_bnk.py datas\output\Extracted_BNK\[BNK file
 ### Pack into an `.apk` File
 
 Run the script to modify and inject the `.apk` file.
+
 Replace the corresponding fields as prompted.
 
 ```bash
@@ -274,6 +298,7 @@ models\quickbms_win\quickbms.exe -w -r -r models\Scripts\DmC_apk_to_bnk.bms data
 ```
 
 Replace the original `.apk` file in the game directory with the modified one to apply the mod.
+
 **Be sure to back up the original file to avoid unnecessary problems.**
 
 
@@ -309,7 +334,7 @@ Replace the original `.apk` file in the game directory with the modified one to 
 
 This project is a translation of [the Chinese documentation written by my friend](https://github.com/Attachedwindow/DmC_audio), along with some content corrections and revisions.
 
-The goal is to standardize the terminology and make the steps clearer and easier to follow.
+The goal is to standardize the terminology and make the steps clearer and easier to follow, unnecessary files have also been removed.
 
 [DmC Devil May Cry 2013 - Sound Files](https://www.gildor.org/smf/index.php?PHPSESSID=0779f2da93439f72ecad24d97c79e099&topic=1733.15)
 
