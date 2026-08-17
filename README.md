@@ -40,7 +40,7 @@ The suffixes of the remaining files indicate the language of the dialogue.
 
 For example, the English audio package is `Main_PC_INT.apk` `DLC1_PC_INT.apk`, while the German audio package is `Main_PC_DEU.apk` `DLC1_PC_DEU.apk`.
 
-Note that Dante’s battle cries from all voice-over versions are included in `Main_PC.apk`.
+Note that all character generic battle cries from all language versions are also included in `Main_PC.apk`.
 
 **PLease always back up the original audio package files before making any changes to avoid unnecessary problems.**
 
