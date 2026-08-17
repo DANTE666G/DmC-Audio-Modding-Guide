@@ -1,6 +1,6 @@
 # How to create an audio replacement mod for DmC: Devil May Cry?
 
-DmC: Devil May Cry’s audio files are packed in .apk format. The audio packaging structure can be described as “a container within a container.” The files must be unpacked before individual audio files can be accessed and modified.
+DmC: Devil May Cry’s audio files are packed in `.apk` format. The audio packaging structure can be described as “a container within a container.” The files must be unpacked before individual audio files can be accessed and modified.
 
 ```
 .apk files (AudioPackage: audio resource package)
