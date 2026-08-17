@@ -69,6 +69,7 @@ The resulting `.wem` files are named using the format: `.wem_DIDX_media_ID_(sour
 ### [Optional Step 1] View the event tree in a `.bnk` file
 
 This project includes the [Wwiser](https://github.com/bnnm/wwiser) tool.
+**Please download Python yourself.**
 
 Open a Command Prompt in the `DmC_Audio_Modding` root directory and use the following command to launch the interface:
 <sub>(If Python is added to your system PATH, you can simply double-click the file to open it.)</sub>
@@ -77,7 +78,7 @@ Open a Command Prompt in the `DmC_Audio_Modding` root directory and use the foll
 python models\Wwiser_Python\wwiser.pyz
 ```
 
-Once the Wwiser window appears, click `Load Dirs` and select the `Extracted_BNK` folder. The program will load all `.bnk` files in the folder.
+Once the Wwiser window appears, click `Load Dirs` and select the `output` folder. The program will load all `.bnk` files in the folder.
 
 Once the log stops scrolling, click `View Banks` to view the event tree structure.
 Press `Ctrl+S` to save the page for later reference.
