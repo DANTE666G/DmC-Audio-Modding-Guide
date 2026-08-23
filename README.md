@@ -110,7 +110,11 @@ It is located at `...\DmC_Audio_Modding\models\Scripts`. The script was created 
 **Copy the command below and run the renaming script using Command Prompt:**
 
 ```bash
-python models\Scripts\rename_wem_A.py datas\output\banks.txt datas\output\Extracted_WEM
+cd /d !!!!Your actual file path!!!!\DmC_audio-master\DmC_Audio_Modding\datas\output
+```
+
+```
+python ..\..\models\Scripts\rename_wem_A.py banks.txt Extracted_WEM
 ```
 
 After the process is complete, event-name prefixes will be added to the original filenames.
