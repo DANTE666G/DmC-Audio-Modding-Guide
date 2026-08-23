@@ -114,7 +114,7 @@ cd /d !!!!Your actual file path!!!!\DmC_audio-master\DmC_Audio_Modding\datas\out
 ```
 
 ```
-python ..\..\models\Scripts\rename_wem_A.py banks.txt Extracted_WEM
+python !!!!Your actual file path!!!!\models\Scripts\rename_wem_A.py banks.txt Extracted_WEM
 ```
 
 After the process is complete, event-name prefixes will be added to the original filenames.
