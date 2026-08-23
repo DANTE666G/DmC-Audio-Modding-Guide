@@ -121,28 +121,6 @@ After the process is complete, event-name prefixes will be added to the original
 
 TThe final filename format will be: `bank-name_event-name_wem-hex-ID.wem` (or `bank-name_event-name_wem-hex-ID_wem-dec-ID.wem` in case of naming conflicts).
 
-**If `rename_wem_A.py` does not work, use the alternative `rename_wem_B.py` instead.**
-
-<sub>During the preparation of this project documentation, the author (of this English tutorial who also discovered the methods documented in the first half of the tutorial) rewrote Script B as Script A. The rewritten script has not yet been tested or verified. We apologize for any inconvenience this may cause.</sub>
-
-There is a difference in the output when the same WEM ID is referenced by multiple Banks. The second script will use the result from the last Bank it reads.
-
-Example with Script B, suppose the following structure exists:
-
-```text
-Bank: Bank_Hero
-10001  VO_Attack
-
-Bank: Bank_NPC
-10001  VO_Greeting
-```
-
-The renamed file will be `VO_Greeting_a1b2c3d4.wem`. This causes the information from `Bank_Hero` to be lost, making it impossible to determine which Bank the file originally belonged to.
-
-Script A improves upon this by automatically adding the corresponding Bank name to the beginning of the filename when a file matches a rule that includes Bank information.
-
-For example:`Bank_Hero_VO_Attack_a1b2c3d4.wem`and`Bank_NPC_VO_Greeting_a1b2c3d4.wem`
-
 ## Prerequisites for Audio Replacement
 
 ### Check the Original .wem File
