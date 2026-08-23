@@ -85,7 +85,7 @@ Open a Command Prompt in the `DmC_Audio_Modding` root directory and use the foll
 python models\Wwiser_Python\wwiser.pyz
 ```
 
-Once the Wwiser window appears, click `Load Dirs` and select the `output` folder. The program will load all `.bnk` files in the folder.
+Once the Wwiser window appears, click `Load Dirs` and select the `Extracted_BNK` folder. The program will load all `.bnk` files in the folder.
 
 Once the log stops scrolling, click `View Banks` to view the event tree structure.
 
@@ -103,7 +103,7 @@ while the `.wem_DIDX_media_ID` in the `.wem` filename corresponds to the `media_
 
 In the Wwiser window, click `Dump Banks` to save the audio structure as a `.txt` file in the `output` folder.
 
-Locate the `rename_wem_A.py` script included with this project.
+Locate the `rename_wem.py` script included with this project.
 
 It is located at `...\DmC_Audio_Modding\models\Scripts`. The script was created by the project author.
 
