@@ -10,8 +10,6 @@ DmC: Devil May Cry’s audio files are packed in `.apk` format. The audio packag
 
 Therefore, the process of creating an audio replacement mod is: **Unpack the audio → Modify the target audio files → Repack the audio**
 
-The tools required for this project are located in the datas folder.
-
 ## Project Directory Structure:
 
 ```bash
